@@ -1,0 +1,26 @@
+<!-- Panel de financiamiento Levannta (Crédito Comercio + Contracting)
+     Pegar completo en un elemento "Code Embed" de Webflow.
+     El contenido se carga desde GitHub Pages: los cambios que se publiquen
+     ahí se ven en Webflow sin volver a pegar este código.
+     OFFSET = alto del menú fijo del sitio (px), para que el scroll no lo tape. -->
+<iframe id="lv-panel-financiamiento"
+        src="https://macalevannta.github.io/simulador-levannta/panel-financiamiento.html"
+        title="Simulador de financiamiento Levannta"
+        scrolling="no"
+        style="display:block;width:100%;height:760px;border:0;overflow:hidden;background:transparent;"></iframe>
+<script>
+(function () {
+  var OFFSET = 90;
+  var frame = document.getElementById('lv-panel-financiamiento');
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://macalevannta.github.io') return;
+    var d = e.data;
+    if (!d || d.source !== 'lv-panel' || e.source !== frame.contentWindow) return;
+    if (d.type === 'height') frame.style.height = Math.ceil(d.h) + 'px';
+    if (d.type === 'scroll') {
+      var top = frame.getBoundingClientRect().top + window.pageYOffset + d.y - OFFSET;
+      if (top < window.pageYOffset) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  });
+})();
+</script>

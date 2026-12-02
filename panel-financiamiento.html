@@ -491,6 +491,17 @@
       .sim-ct .lv-slider-labels { font-size: 10px; }
       .sim-ct .lv-pre-question { font-size: var(--font-base); }
     }
+
+    /* ════════════════════════════════════════════════════════════
+       MODO EMBED (dentro de un iframe, p. ej. Webflow)
+       ════════════════════════════════════════════════════════════ */
+    html.is-embed body { background: transparent; }
+    html.is-embed .ps-screen,
+    html.is-embed .sim-cc .lv-wrapper,
+    html.is-embed .sim-ct .lv-wrapper { min-height: 0; }
+    html.is-embed .ps-main { padding-bottom: 24px; }
+    html.is-embed .ps-bar { position: static; background: transparent; }
+    html.is-embed .sim-cc .lv-overlay { align-items: flex-start; }
   </style>
 </head>
 <body>
@@ -866,6 +877,28 @@
 <script>
   const $ = id => document.getElementById(id);
 
+  /* ─── Modo embed: si el panel vive en un iframe (Webflow), avisa su
+     altura a la página contenedora y le pide hacer scroll. ─────────── */
+  const EMBED = window.self !== window.top;
+  if (EMBED) document.documentElement.classList.add('is-embed');
+
+  function postParent(msg) {
+    if (EMBED) window.parent.postMessage(Object.assign({ source: 'lv-panel' }, msg), '*');
+  }
+  function scrollToY(y) {
+    if (EMBED) postParent({ type: 'scroll', y });
+    else window.scrollTo(0, y);
+  }
+  function scrollToEl(el) {
+    if (EMBED) postParent({ type: 'scroll', y: el.getBoundingClientRect().top + window.scrollY });
+    else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (EMBED) {
+    const sendHeight = () => postParent({ type: 'height', h: document.body.scrollHeight });
+    new ResizeObserver(sendHeight).observe(document.body);
+    window.addEventListener('load', sendHeight);
+  }
+
   /* ════════════════════════════════════════════════════════════
      NAVEGACIÓN DEL PANEL
      #comercio   → Crédito Comercio  (vende a personas)
@@ -914,7 +947,7 @@
       if (isCC) CC.reset();
       if (isCT) CT.reset();
       if (!isCC && !isCT) { this.fromSelector = false; CC.closeDetail(); }
-      window.scrollTo(0, 0);
+      scrollToY(0);
     },
   };
 
@@ -967,13 +1000,13 @@
       this.renderOffers();
       $('cc-screen-pre').hidden    = true;
       $('cc-screen-offers').hidden = false;
-      this.root().querySelector('.lv-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToEl(this.root().querySelector('.lv-panel'));
     },
 
     goBack() {
       $('cc-screen-offers').hidden = true;
       $('cc-screen-pre').hidden    = false;
-      this.root().querySelector('.lv-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToEl(this.root().querySelector('.lv-panel'));
     },
 
     showDetail(type) {
@@ -988,6 +1021,7 @@
       $('cc-m-cuota').textContent       = this.fmtCLP(o.cuota);
       $('cc-modalOverlay').classList.add('open');
       document.body.style.overflow = 'hidden';
+      if (EMBED) scrollToY(0);
     },
 
     closeDetail() {
@@ -1073,13 +1107,13 @@
       this.updateSummary();
       $('ct-screen-pre').hidden  = true;
       $('ct-screen-main').hidden = false;
-      this.root().querySelector('.lv-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToEl(this.root().querySelector('.lv-panel'));
     },
 
     goBack() {
       $('ct-screen-main').hidden = true;
       $('ct-screen-pre').hidden  = false;
-      this.root().querySelector('.lv-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToEl(this.root().querySelector('.lv-panel'));
     },
 
     updateSummary() {
