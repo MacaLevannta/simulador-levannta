@@ -339,6 +339,8 @@
     @media (max-width: 620px) {
       .sim-cc .lv-wrapper { padding: 16px 12px 40px; }
       .sim-cc .lv-offers-grid { grid-template-columns: 1fr; }
+      .sim-cc .lv-card-title { white-space: nowrap; }
+      .sim-cc .lv-card-monto { font-size: 20px; }
       .sim-cc .lv-header, .sim-cc .lv-pre-body, .sim-cc .lv-offers-body { padding: 20px; }
       .sim-cc .lv-back-bar { padding: 12px 20px 0; }
       .sim-cc .lv-modal-grid { grid-template-columns: 1fr; }
@@ -463,7 +465,7 @@
       .sim-ct .lv-option { padding: 14px 16px; }
       .sim-ct .lv-option-label { font-size: var(--font-base); }
       .sim-ct .lv-btn-continuar { width: 100%; justify-content: center; padding: 14px 24px; }
-      .sim-ct .lv-body { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "step1" "step2" "step3"; }
+      .sim-ct .lv-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "step1" "step2" "step3"; }
       .sim-ct .lv-step1 { padding: 20px 16px 16px; border-right: none; border-bottom: 1px solid var(--color-neutral-200); }
       .sim-ct .lv-step2 { padding: 20px 16px; border-top: none; }
       .sim-ct .lv-step3 { padding: 16px 16px 20px; border-right: none; border-top: 1px solid var(--color-neutral-200); }
@@ -475,6 +477,7 @@
       .sim-ct .lv-quick-amounts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .sim-ct .lv-quick-btn { text-align: center; padding: 10px 8px; font-size: var(--font-xs); }
       .sim-ct .lv-contract-item { padding: 12px 14px; gap: 10px; }
+      .sim-ct .lv-contract-name { white-space: normal; }
       .sim-ct .lv-contract-name { font-size: var(--font-sm); }
       .sim-ct .lv-badge { display: none; }
       .sim-ct .lv-contract-amount .val { font-size: var(--font-base); }
@@ -503,6 +506,16 @@
     html.is-embed .ps-bar { position: static; background: transparent; }
     html.is-embed .sim-cc .lv-overlay { align-items: flex-start; }
     html.is-embed .sim-cc .lv-modal { max-height: 600px; }
+    @media (max-width: 640px) {
+      html.is-embed .ps-main { padding-top: 24px; }
+      html.is-embed .sim-cc .lv-wrapper,
+      html.is-embed .sim-ct .lv-wrapper { padding: 8px 2px 24px; }
+      html.is-embed .sim-ct .sim-topbar { padding: 0; }
+      html.is-embed .sim-cc .lv-panel,
+      html.is-embed .sim-ct .lv-panel { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+      html.is-embed .sim-cc .lv-overlay { padding: 12px; }
+      html.is-embed .sim-cc .lv-modal { max-height: 540px; }
+    }
   </style>
 </head>
 <body>
