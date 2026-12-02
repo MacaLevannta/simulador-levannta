@@ -639,7 +639,7 @@
                 </div>
               </div>
               <div class="lv-card-fields">
-                <div class="lv-meses-pill">18 meses</div>
+                <div class="lv-meses-pill">12 meses</div>
                 <div class="lv-fields-2col">
                   <div><div class="lv-field-label">Comisión</div><div class="lv-field-value">13%</div></div>
                   <div><div class="lv-field-label">Fee por Servicios</div><div class="lv-field-value" id="cc-ofertaB-fee">—</div></div>
@@ -797,7 +797,7 @@
               <div class="lv-checkbox-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><path d="M1 4L4 7L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
               <div class="lv-contract-info">
                 <div class="lv-contract-name">Constructora Arauco S.A.</div>
-                <div class="lv-contract-meta"><span>Contrato #CA-2024-0082</span><span class="dot">·</span><span>Vence 15 Ago 2026</span></div>
+                <div class="lv-contract-meta"><span>Contrato #CA-2024-0082</span><span class="dot">·</span><span>Vence 15 Ago 2028</span></div>
               </div>
               <span class="lv-badge lv-badge--active">Activo</span>
               <div class="lv-contract-amount"><div class="val">$30.000.000</div><div class="sub">disponible</div></div>
@@ -806,7 +806,7 @@
               <div class="lv-checkbox-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><path d="M1 4L4 7L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
               <div class="lv-contract-info">
                 <div class="lv-contract-name">Minera Collahuasi – Mantenimiento</div>
-                <div class="lv-contract-meta"><span>Contrato #MC-2025-0017</span><span class="dot">·</span><span>Vence 30 Mar 2027</span></div>
+                <div class="lv-contract-meta"><span>Contrato #MC-2025-0017</span><span class="dot">·</span><span>Vence 30 Mar 2028</span></div>
               </div>
               <span class="lv-badge lv-badge--active">Activo</span>
               <div class="lv-contract-amount"><div class="val">$32.000.000</div><div class="sub">disponible</div></div>
@@ -815,7 +815,7 @@
               <div class="lv-checkbox-box"><svg width="11" height="8" viewBox="0 0 11 8" fill="none"><path d="M1 4L4 7L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
               <div class="lv-contract-info">
                 <div class="lv-contract-name">Proyecto Habitacional Egaña</div>
-                <div class="lv-contract-meta"><span>Contrato #PH-2025-0041</span><span class="dot">·</span><span>Vence 10 Dic 2026</span></div>
+                <div class="lv-contract-meta"><span>Contrato #PH-2025-0041</span><span class="dot">·</span><span>Vence 10 Dic 2028</span></div>
               </div>
               <span class="lv-badge lv-badge--active">Activo</span>
               <div class="lv-contract-amount"><div class="val">$18.000.000</div><div class="sub">disponible</div></div>
@@ -943,7 +943,7 @@
     offer(type) {
       const isA      = type === 'A';
       const comision = isA ? 0.10 : 0.13;
-      const meses    = isA ? 12 : 18;
+      const meses    = 12;
       const monto    = isA ? this.selectedMax * 0.80 : this.selectedMax;
       const fee      = monto * 0.008;
       const total    = monto + monto * comision + fee;
