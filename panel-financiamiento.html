@@ -147,6 +147,15 @@
     .ps-radio-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-white); opacity: 0; transition: opacity var(--transition); }
     .ps-card[aria-checked="true"] .ps-radio { border-color: var(--color-green); background: var(--color-green); }
     .ps-card[aria-checked="true"] .ps-radio-dot { opacity: 1; }
+    /* "Principalmente a empresas" (Contracting) se selecciona en azul Levannta */
+    .ps-card[data-target="contracting"]:hover { border-color: #A9D2F5; box-shadow: 0 4px 18px rgba(61,155,233,.1); }
+    .ps-card[data-target="contracting"]:focus-visible { box-shadow: 0 0 0 3px rgba(61,155,233,.3); }
+    .ps-card[data-target="contracting"][aria-checked="true"] {
+      border-color: var(--color-accent);
+      background: var(--color-accent-light);
+      box-shadow: var(--shadow-focus);
+    }
+    .ps-card[data-target="contracting"][aria-checked="true"] .ps-radio { border-color: var(--color-accent); background: var(--color-accent); }
     .ps-help {
       margin-top: 34px;
       display: inline-flex;
@@ -491,7 +500,6 @@
      ══════════════════════════════════════════════════════════════ -->
 <section id="view-selector" class="ps-screen">
   <main class="ps-main">
-    <div class="ps-eyebrow">Dos preguntas para empezar</div>
     <h1 class="ps-title">¿A quién le vendes?</h1>
     <p class="ps-sub">Con esto elegimos el financiamiento que mejor calza con tu negocio y te llevamos directo a activar tu cuenta.</p>
 
@@ -716,7 +724,7 @@
     <div class="lv-panel">
       <div class="lv-header">
         <div class="lv-header-label">Financiamiento &nbsp;/&nbsp; Capital de trabajo</div>
-        <div class="lv-header-title">Adelanto de Capital</div>
+        <div class="lv-header-title">Contracting</div>
         <div class="lv-header-sub">Accede a liquidez inmediata usando tus contratos como respaldo</div>
       </div>
 
@@ -869,7 +877,7 @@
     fromSelector: false,
     labels: {
       comercio:    'Te mostraremos <strong>Crédito Comercio</strong>',
-      contracting: 'Te mostraremos <strong>Adelanto de Capital</strong>',
+      contracting: 'Te mostraremos <strong>Contracting</strong>',
     },
 
     pick(card) {
